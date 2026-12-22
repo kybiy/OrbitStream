@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "orbitstream",
+  "version": "0.1.0",
+  "description": "OrbitStream - native low-latency game streaming for Windows",
+  "license": null,
+  "supports": "windows & x64",
+  "builtin-baseline": "773a86e49d7871ac9fecb13203558f6ab02161e5",
+  "dependencies": [
+    "ffnvcodec",
+    "opus"
+  ],
+  "features": {
+    "tests": {
+      "description": "Build the GoogleTest test suites",
+      "dependencies": [
+        "gtest"
+      ]
+    }
+  },
+  "overrides": [
+    { "name": "ffnvcodec", "version": "13.1.15.0" },
+    { "name": "gtest", "version": "1.18.0" }
+  ]
+}

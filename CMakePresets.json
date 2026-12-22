@@ -1,0 +1,82 @@
+﻿{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets",
+        "VCPKG_MANIFEST_FEATURES": "tests",
+        "ORBIT_BUILD_TESTS": "ON"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "x64-debug",
+      "displayName": "x64 Debug",
+      "inherits": "windows-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "x64-release",
+      "displayName": "x64 Release",
+      "inherits": "windows-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "x64-asan",
+      "displayName": "x64 AddressSanitizer (RelWithDebInfo, not for distribution)",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "ORBIT_ENABLE_ASAN": "ON",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-asan"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "x64-debug", "configurePreset": "x64-debug" },
+    { "name": "x64-release", "configurePreset": "x64-release" },
+    { "name": "x64-asan", "configurePreset": "x64-asan" }
+  ],
+  "testPresets": [
+    {
+      "name": "x64-debug", "configurePreset": "x64-debug",
+      "output": { "outputOnFailure": true },
+      "filter": { "exclude": { "label": "gpu" } }
+    },
+    {
+      "name": "x64-release", "configurePreset": "x64-release",
+      "output": { "outputOnFailure": true },
+      "filter": { "exclude": { "label": "gpu" } }
+    },
+    {
+      "name": "x64-asan", "configurePreset": "x64-asan",
+      "output": { "outputOnFailure": true },
+      "filter": { "exclude": { "label": "gpu" } }
+    },
+    {
+      "name": "x64-debug-gpu", "configurePreset": "x64-debug",
+      "output": { "outputOnFailure": true },
+      "filter": { "include": { "label": "gpu" } }
+    },
+    {
+      "name": "x64-release-gpu", "configurePreset": "x64-release",
+      "output": { "outputOnFailure": true },
+      "filter": { "include": { "label": "gpu" } }
+    },
+    {
+      "name": "x64-asan-gpu", "configurePreset": "x64-asan",
+      "output": { "outputOnFailure": true },
+      "filter": { "include": { "label": "gpu" } }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+out/
+.vs/
+*.user
+*.suo
+dist/
+build/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.dmp
+*.log

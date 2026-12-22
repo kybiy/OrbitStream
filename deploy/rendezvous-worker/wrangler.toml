@@ -1,0 +1,9 @@
+name = "orbitstream-rendezvous"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Create the namespace once:  npx wrangler kv namespace create ROOMS
+# and paste the printed id below.
+[[kv_namespaces]]
+binding = "ROOMS"
+id = "COLE_AQUI_O_ID_DO_KV"
